@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Makeup Store{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="top-bar">
+
+        ✨ Flat 20% Off on All Beauty Products | Free Shipping Above ₹999
+
+    </div>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="container">
+
+            <div class="nav-bar">
+
+                <!-- LOGO -->
+
+                <a href="{% url 'product_list' %}" class="logo">
+
+                     <span>PINK</span> BEAUTY
+
+                </a>
+
+
+             
+
+
+
+      
+
+
+                <!-- HEADER ACTIONS -->
+
+                <div class="header-actions">
+                     <form method="get" action="{% url 'product_list' %}" class="search-box">
+
+                    <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+
+                    <button type="submit">
+
+                        🔍
+
+                    </button>
+
+                </form>
+
+                    {% if user.is_authenticated %}
+
+                    <a href="{% url 'logout' %}">
+
+                        Logout
+
+                    </a>
+
+                    {% else %}
+
+                    <a href="{% url 'login' %}">
+
+                        👤
+
+                    </a>
+
+                    {% endif %}
+                    <a href="{% url 'wishlist_detail' %}">
+
+                        ❤️
+
+                    </a>
+
+                    <a href="{% url 'cart_detail' %}">
+
+                         🛒
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CATEGORY NAVBAR ================= -->
+
+        <div class="category-navbar">
+
+            <div class="container">
+
+                <ul class="category-menu">
+
+                    <!-- ALL CATEGORY -->
+
+                    <li class="all-item">
+
+                        <a href="{% url 'product_list' %}">
+
+                            ALL
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- CATEGORY LOOP -->
+
+                    {% for category in categories %}
+
+                    <li class="nav-item">
+
+                        <!-- CATEGORY LINK -->
+
+                        <a href="{% url 'products_by_category' category.slug %}" class="nav-link">
+
+                            {{ category.name }}
+
+                        </a>
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+ 
+    <main class="container main-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main> 
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+
+                &copy; 2026 Makeup Store. All rights reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
